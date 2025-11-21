@@ -1,0 +1,44 @@
+/* frontend/src/styles.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* base tweaks */
+html, body, #root { height: 100%; }
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+/* Card embellishments & helper classes */
+.card-front {
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.04);
+  backdrop-filter: blur(6px);
+}
+.card-back {
+  border: 1px solid rgba(0,0,0,0.08);
+}
+
+/* animated button scale */
+.btn-animated {
+  transition: transform 160ms cubic-bezier(.2,.9,.2,1), box-shadow 160ms;
+}
+.btn-animated:active {
+  transform: scale(0.97);
+}
+
+/* small shadow animation */
+@keyframes floaty {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+  100% { transform: translateY(0px); }
+}
+.floaty {
+  animation: floaty 3s ease-in-out infinite;
+}
+
+/* helpers for 3d rotate (if not using inline style tag) */
+.rotate-y-180 { transform: rotateY(180deg); }
